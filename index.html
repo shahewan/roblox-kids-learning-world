@@ -3,52 +3,27 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Roblox Kids Learning World</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Kids Learning World 2.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#182b49;font-family:Arial,sans-serif;color:white}
-header{padding:15px;background:#253d65;text-align:center;border-bottom:4px solid #172744}
-header h2{margin:5px;color:#ffe45c;font-size:22px}
-.stats{display:flex;justify-content:center;gap:9px;margin-top:12px}
-.pill{background:#fff;color:#243452;border-radius:20px;padding:9px 13px;font-weight:bold}
-.world{position:relative;margin:14px auto;width:94%;height:480px;overflow:hidden;border:6px solid white;border-radius:18px;background:linear-gradient(#55c9fa 0 55%,#8de77e 55% 100%)}
-.sun{position:absolute;right:9%;top:5%;font-size:40px}
-.cloud{position:absolute;font-size:35px}
-.c1{top:15%;left:12%}.c2{top:26%;right:20%}
-.hill{position:absolute;bottom:34%;width:55%;height:100px;background:#47b966;border-radius:50% 50% 0 0}
-.h1{left:-15%}.h2{right:-15%}
-.ground{position:absolute;bottom:0;width:100%;height:31%;background:repeating-linear-gradient(90deg,#39bd65 0 55px,#4bd276 55px 110px)}
-.path{position:absolute;bottom:16%;height:21%;width:120%;left:-10%;background:#b98b52;border-top:8px solid #80532f;border-bottom:8px solid #80532f;transform:rotate(-3deg)}
-.platform{position:absolute;bottom:37%;left:12%;width:76%;height:23px;background:#86532f;border:5px solid #57391f;border-radius:12px;box-shadow:0 5px #53331c}
-.coin{position:absolute;font-size:35px;filter:drop-shadow(2px 3px 2px #654);cursor:pointer}
-#coin1{left:22%;bottom:49%}
-#coin2{right:20%;bottom:55%}
-#coin3{left:65%;bottom:27%}
-.avatar{position:absolute;bottom:37%;left:50%;width:65px;height:115px;transform:translateX(-50%);z-index:5;transition:left .15s}
-.head{position:absolute;top:0;left:12px;width:42px;height:42px;background:#f3c48f;border:5px solid #75442d;border-radius:8px}
-.hair{position:absolute;top:-5px;left:12px;width:42px;height:14px;background:#51301e;border-radius:8px 8px 0 0}
-.eye{position:absolute;top:17px;left:24px;width:5px;height:5px;background:#182b49;border-radius:50%;box-shadow:14px 0 #182b49}
-.body{position:absolute;top:41px;left:5px;width:55px;height:43px;background:#ff477d;border:5px solid #a92b55;border-radius:5px}
-.arm{position:absolute;top:44px;width:13px;height:42px;background:#f3c48f;border:3px solid #bd875b}
-.a1{left:-6px}.a2{right:-6px}
-.leg{position:absolute;top:81px;width:24px;height:34px;background:#3454c8;border:4px solid #1e347e;border-radius:4px}
-.l1{left:9px}.l2{right:9px}
-.obstacle{position:absolute;bottom:25%;right:8%;font-size:38px}
-.controls{display:flex;justify-content:space-between;align-items:center;padding:0 18px 20px}
-.pad{display:grid;grid-template-columns:60px 60px 60px;gap:5px}
-.pad button{height:57px;border-radius:14px;background:#fff;color:#253d65;font-size:25px;border:3px solid #b8c8ed}
-.pad .up{grid-column:2}
-.action{background:#ffc928;color:#573900;border:0;padding:17px;border-radius:18px;font-weight:bold}
-#message{margin:0 15px 18px;background:#fff;color:#253d65;border-radius:15px;padding:13px;text-align:center;font-weight:bold}
-#quiz{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:20px}
-.quizbox{background:white;color:#253d65;border-radius:20px;padding:25px;text-align:center;width:100%;max-width:360px}
-.quizbox button{display:block;width:100%;padding:13px;margin:9px 0;border:0;border-radius:12px;background:#e6edff;color:#253d65;font-size:17px;font-weight:bold}
+body{margin:0;background:#101d3b;color:white;font-family:Arial;text-align:center;overflow:hidden}
+header{padding:12px;background:#203b70}
+h2{color:#ffe45c;margin:5px}
+.stats{display:flex;justify-content:center;gap:12px;margin:10px}
+.pill{background:white;color:#26365b;padding:10px 18px;border-radius:25px;font-weight:bold}
+#game{width:100%;height:65vh;display:block}
+.controls{display:flex;justify-content:space-around;align-items:center;padding:8px}
+button{border:0;border-radius:15px;padding:15px;background:#fff;color:#26365b;font-size:23px;font-weight:bold;touch-action:none}
+button:active{background:#ffe45c}
+#quiz{background:#ffcf42;color:#35254a;font-size:17px}
+#message{padding:8px;font-weight:bold}
 </style>
 </head>
 <body>
+
 <header>
-<h2>🧱 ROBLOX KIDS LEARNING WORLD</h2>
+<h2>🧱 ROBLOX KIDS WORLD</h2>
 <div class="stats">
 <div class="pill">🪙 <span id="coins">0</span></div>
 <div class="pill">⭐ <span id="stars">0</span></div>
@@ -56,115 +31,243 @@ header h2{margin:5px;color:#ffe45c;font-size:22px}
 </div>
 </header>
 
-<div class="world" id="world">
-<div class="sun">☀️</div>
-<div class="cloud c1">☁️</div>
-<div class="cloud c2">☁️</div>
-<div class="hill h1"></div>
-<div class="hill h2"></div>
-<div class="ground"></div>
-<div class="path"></div>
-<div class="platform"></div>
-<div class="coin" id="coin1">🪙</div>
-<div class="coin" id="coin2">🪙</div>
-<div class="coin" id="coin3">🪙</div>
-<div class="obstacle">🌳</div>
+<div id="game"></div>
 
-<div class="avatar" id="avatar">
-<div class="head"><div class="eye"></div></div>
-<div class="hair"></div>
-<div class="body"></div>
-<div class="arm a1"></div>
-<div class="arm a2"></div>
-<div class="leg l1"></div>
-<div class="leg l2"></div>
-</div>
-</div>
-
-<div id="message">Selamat datang! Gerakkan avatar dan kutip syiling!</div>
+<div id="message">Selamat datang! Jom terokai dunia 3D!</div>
 
 <div class="controls">
-<div class="pad">
-<button class="up" onclick="move(0,-1)">⬆️</button>
-<button onclick="move(-1,0)">⬅️</button>
-<button onclick="move(0,1)">⬇️</button>
-<button onclick="move(1,0)">➡️</button>
-</div>
-<button class="action" onclick="showQuiz()">🧠 MISI ILMU</button>
+<button id="left">⬅️</button>
+<button id="forward">⬆️</button>
+<button id="back">⬇️</button>
+<button id="right">➡️</button>
+<button id="jump">⬆️</button>
 </div>
 
-<div id="quiz">
-<div class="quizbox">
-<h2>🧠 Cabaran Pintar!</h2>
-<p id="question">Berapakah 2 + 3?</p>
-<div id="answers"></div>
-<button onclick="closeQuiz()">Tutup</button>
-</div>
-</div>
+<button id="quiz">🧠 MISI ILMU</button>
 
-<script>
-let x=50,y=0,coins=0,stars=0,level=1;
-const avatar=document.getElementById('avatar');
-function move(dx,dy){
-x=Math.max(7,Math.min(93,x+dx*5));
-y=Math.max(-8,Math.min(8,y+dy*4));
-avatar.style.left=x+'%';
-avatar.style.bottom=(37+y)+'%';
-checkCoins();
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const game=document.getElementById('game');
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x72cafa);
+scene.fog=new THREE.Fog(0x72cafa,25,65);
+
+const camera=new THREE.PerspectiveCamera(
+65,game.clientWidth/game.clientHeight,0.1,1000
+);
+camera.position.set(0,7,12);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(game.clientWidth,game.clientHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+game.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x557744,2));
+
+const sun=new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(5,12,8);
+sun.castShadow=true;
+scene.add(sun);
+
+function block(x,y,z,sx,sy,sz,color){
+const mesh=new THREE.Mesh(
+new THREE.BoxGeometry(sx,sy,sz),
+new THREE.MeshStandardMaterial({color})
+);
+mesh.position.set(x,y,z);
+mesh.castShadow=true;
+mesh.receiveShadow=true;
+scene.add(mesh);
+return mesh;
 }
-function checkCoins(){
-['coin1','coin2','coin3'].forEach(id=>{
-let c=document.getElementById(id);
-if(c.style.display==='none')return;
-let r=c.getBoundingClientRect();
-let a=avatar.getBoundingClientRect();
-if(Math.abs((r.left+r.width/2)-(a.left+a.width/2))<55 &&
-Math.abs((r.top+r.height/2)-(a.top+a.height/2))<75){
-c.style.display='none';
-coins++;
-document.getElementById('coins').textContent=coins;
-document.getElementById('message').textContent='Hebat! Anda mendapat satu syiling! 🎉';
+
+// Dunia permainan
+block(0,-0.5,0,30,1,30,0x55bd57);
+
+// Pulau
+block(-9,0,-7,7,1,7,0x64ca62);
+block(9,0,-9,7,1,7,0x64ca62);
+block(0,-1,11,12,1,7,0x55a9df);
+
+// Laluan
+block(0,0.1,0,4,0.3,13,0x9b693d);
+
+// Pokok
+function tree(x,z){
+block(x,1,z,0.7,2,0.7,0x80512e);
+const top=new THREE.Mesh(
+new THREE.ConeGeometry(1.5,3,6),
+new THREE.MeshStandardMaterial({color:0x159447})
+);
+top.position.set(x,3,z);
+scene.add(top);
 }
+tree(-5,-3);
+tree(5,-5);
+tree(-10,3);
+tree(10,2);
+
+// Rumah blok
+block(7,1,-8,4,3,4,0xffb84c);
+block(7,3,-8,4.5,1,4.5,0xd94d40);
+block(7,0.8,-5.95,1,2,0.2,0x69412e);
+
+// Avatar blok
+const player=new THREE.Group();
+scene.add(player);
+
+const skin=0xffd09a;
+const shirt=0xff3982;
+const pants=0x315bdc;
+
+const body=block(0,1.9,0,1.2,1.5,0.65,shirt);
+const head=block(0,3.15,0,1,1,0.85,skin);
+const hair=block(0,3.7,0,1.05,0.25,0.9,0x55301c);
+
+const arm1=block(-0.85,1.9,0,0.35,1.3,0.4,skin);
+const arm2=block(0.85,1.9,0,0.35,1.3,0.4,skin);
+const leg1=block(-0.35,0.65,0,0.45,1.1,0.5,pants);
+const leg2=block(0.35,0.65,0,0.45,1.1,0.5,pants);
+
+const parts=[body,head,hair,arm1,arm2,leg1,leg2];
+parts.forEach(p=>{
+scene.remove(p);
+player.add(p);
 });
-if(coins>=3){
-level=2;
-document.getElementById('level').textContent=level;
-document.getElementById('message').textContent='🏆 Tahniah! Anda membuka tahap seterusnya!';
+player.position.set(0,0,3);
+
+// Syiling
+const coins=[];
+for(let i=0;i<10;i++){
+const c=new THREE.Mesh(
+new THREE.CylinderGeometry(0.38,0.38,0.12,24),
+new THREE.MeshStandardMaterial({
+color:0xffd700,metalness:0.7,roughness:0.25
+})
+);
+c.rotation.x=Math.PI/2;
+c.position.set(
+Math.sin(i*2.3)*5,
+1.4,
+-10+i*2.2
+);
+scene.add(c);
+coins.push(c);
 }
+
+// Awan
+for(let i=0;i<8;i++){
+const cloud=new THREE.Mesh(
+new THREE.SphereGeometry(0.7,12,12),
+new THREE.MeshStandardMaterial({color:0xffffff})
+);
+cloud.position.set(
+Math.sin(i*3)*13,
+7+i%3,
+-15+i*4
+);
+cloud.scale.set(1.8,0.65,1);
+scene.add(cloud);
 }
-const questions=[
-{q:'Berapakah 2 + 3?',a:['4','5','6'],correct:1},
-{q:'Apakah warna langit pada siang hari?',a:['Biru','Hitam','Hijau'],correct:0},
-{q:'Berapakah 10 - 4?',a:['5','6','7'],correct:1},
-{q:'Haiwan manakah boleh terbang?',a:['Kucing','Burung','Ikan'],correct:1}
-];
-let qi=0;
-function showQuiz(){
-let q=questions[qi%questions.length];
-document.getElementById('question').textContent=q.q;
-let box=document.getElementById('answers');
-box.innerHTML='';
-q.a.forEach((answer,i)=>{
-let b=document.createElement('button');
-b.textContent=answer;
-b.onclick=()=>{
-if(i===q.correct){
-stars++;
-document.getElementById('stars').textContent=stars;
-document.getElementById('message').textContent='Betul! Anda mendapat satu bintang! ⭐';
-qi++;
-}else{
-document.getElementById('message').textContent='Cuba lagi! Anda pasti boleh!';
+
+// Kawalan
+const keys={};
+let jumping=false;
+let velocity=0;
+let coinCount=0;
+let starCount=0;
+
+function control(id,key){
+const b=document.getElementById(id);
+b.addEventListener('pointerdown',e=>{
+e.preventDefault();
+keys[key]=true;
+});
+['pointerup','pointerleave','pointercancel'].forEach(event=>{
+b.addEventListener(event,()=>keys[key]=false);
+});
 }
-document.getElementById('quiz').style.display='none';
+control('left','left');
+control('right','right');
+control('forward','forward');
+control('back','back');
+
+document.getElementById('jump').onclick=()=>{
+if(!jumping){
+jumping=true;
+velocity=0.22;
+}
 };
-box.appendChild(b);
+
+window.addEventListener('keydown',e=>{
+if(e.key==='ArrowLeft')keys.left=true;
+if(e.key==='ArrowRight')keys.right=true;
+if(e.key==='ArrowUp')keys.forward=true;
+if(e.key==='ArrowDown')keys.back=true;
 });
-document.getElementById('quiz').style.display='flex';
+window.addEventListener('keyup',e=>{
+keys.left=keys.right=keys.forward=keys.back=false;
+});
+
+function animate(){
+requestAnimationFrame(animate);
+
+if(keys.left)player.position.x-=0.09;
+if(keys.right)player.position.x+=0.09;
+if(keys.forward)player.position.z-=0.09;
+if(keys.back)player.position.z+=0.09;
+
+player.position.x=Math.max(-13,Math.min(13,player.position.x));
+player.position.z=Math.max(-13,Math.min(13,player.position.z));
+
+if(jumping){
+player.position.y+=velocity;
+velocity-=0.012;
+if(player.position.y<=0){
+player.position.y=0;
+jumping=false;
 }
-function closeQuiz(){
-document.getElementById('quiz').style.display='none';
 }
+
+coins.forEach(c=>{
+if(!c.visible)return;
+c.rotation.y+=0.04;
+if(c.position.distanceTo(player.position)<1.5){
+c.visible=false;
+coinCount++;
+document.getElementById('coins').textContent=coinCount;
+document.getElementById('message').textContent='Hebat! Syiling berjaya dikutip!';
+}
+});
+
+camera.position.x=player.position.x*0.25;
+camera.position.z=player.position.z+12;
+camera.lookAt(player.position.x,1,player.position.z);
+
+renderer.render(scene,camera);
+}
+animate();
+
+document.getElementById('quiz').onclick=()=>{
+const answer=prompt('🧠 MISI MATEMATIK\n\nBerapakah 5 + 3 ?');
+if(answer==='8'){
+starCount++;
+document.getElementById('stars').textContent=starCount;
+document.getElementById('message').textContent='Tahniah! Jawapan betul! ⭐';
+}else if(answer!==null){
+document.getElementById('message').textContent='Cuba lagi! Jawapannya 8.';
+}
+};
+
+window.addEventListener('resize',()=>{
+camera.aspect=game.clientWidth/game.clientHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(game.clientWidth,game.clientHeight);
+});
 </script>
 </body>
 </html>
