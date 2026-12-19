@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIDS SMART LEARNING</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#dff7ff,#f8e8ff,#fff2ce);
+ color:#30375b;text-align:center;min-height:100vh;
+}
+header{padding:20px;background:#6554c0;color:white}
+header h1{margin:5px;font-size:25px}
+main{max-width:650px;margin:auto;padding:18px}
+.card{
+ background:white;border-radius:25px;padding:23px;
+ margin:15px 0;box-shadow:0 5px 18px #7772;
+}
+input,select{
+ width:100%;padding:14px;border:2px solid #ddd;
+ border-radius:13px;font-size:17px;margin:8px 0;
+}
+button{
+ border:0;border-radius:15px;padding:14px 18px;
+ font-size:17px;font-weight:bold;cursor:pointer;
+ background:#7459d9;color:white;margin:6px;
+}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.5}
+.primary{background:#ff9e42;color:white}
+.option{
+ background:#eef0ff;color:#34345d;
+ border:2px solid #d9d7ff;width:100%;
+ margin:8px 0;padding:17px;font-size:23px;
+}
+.option.selected{background:#c5f3d8;border-color:#31b875}
+.option.correct{background:#c9f8d5;border-color:#24ad61}
+.option.wrong{background:#ffd7d7;border-color:#e55}
+.hidden{display:none}
+.big{font-size:65px;margin:15px}
+.progress{height:12px;background:#eee;border-radius:20px;overflow:hidden}
+.bar{height:100%;width:0;background:#37c77a;transition:.3s}
+.stats{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+.pill{background:#f0edff;padding:10px 15px;border-radius:15px;font-weight:bold}
+#message{font-size:21px;font-weight:bold;min-height:35px;margin:15px}
+#dropzone{
+ border:3px dashed #987be5;border-radius:18px;
+ padding:25px;margin:15px;background:#faf8ff;
+ font-size:25px;min-height:85px;
+}
+#fireworks{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:10;
+}
+footer{padding:20px;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌈 KIDS SMART LEARNING</h1>
+<p>Belajar Rumi • Jawi • Nombor</p>
+</header>
+
+<main>
+<section id="home" class="card">
+<div class="big">🎓</div>
+<h2>Selamat Datang!</h2>
+<p>Jom belajar sambil bermain!</p>
+<input id="student" placeholder="Nama murid">
+<select id="age">
+<option value="3">Umur 3 tahun</option>
+<option value="4">Umur 4 tahun</option>
+<option value="5" selected>Umur 5 tahun</option>
+<option value="6">Umur 6 tahun</option>
+<option value="7">Umur 7 tahun</option>
+</select>
+<select id="duration">
+<option value="10">10 minit</option>
+<option value="15" selected>15 minit</option>
+<option value="20">20 minit</option>
+<option value="30">30 minit</option>
+</select>
+<button class="primary" onclick="startGame()">🚀 MULA BELAJAR</button>
+</section>
+
+<section id="game" class="hidden">
+<div class="card">
+<div class="stats">
+<div class="pill">👤 <span id="player"></span></div>
+<div class="pill">⏱️ <span id="timer">15:00</span></div>
+<div class="pill">⭐ <span id="score">0</span></div>
+</div>
+<p id="sectionName">RUMI</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p>Soalan <span id="number">1</span> / 30</p>
+</div>
+
+<div class="card">
+<h2 id="question">Soalan</h2>
+<div id="visual" class="big">🔤</div>
+<div id="answerArea"></div>
+<div id="message"></div>
+<button id="next" class="primary hidden" onclick="nextQuestion()">SOALAN SETERUSNYA ➜</button>
+</div>
+</section>
+
+<section id="result" class="card hidden">
+<div class="big">🏆</div>
+<h1>TAMAT PERMAINAN!</h1>
+<h2 id="resultName"></h2>
+<div class="big" id="stars">⭐⭐⭐</div>
+<h2 id="finalScore"></h2>
+<p id="details"></p>
+<p id="grade"></p>
+<button class="primary" onclick="location.reload()">🔄 MAIN LAGI</button>
+</section>
+</main>
+
+<canvas id="fireworks"></canvas>
+<footer>© KIDS SMART LEARNING | Belajar Dengan Gembira ❤️</footer>
+
+<script>
+const questions=[
+{section:"RUMI",type:"choice",q:"Apakah huruf ini?",v:"A",o:["A","B","C"],a:"A"},
+{section:"RUMI",type:"drag",q:"Seret huruf yang betul ke kotak!",v:"🐱",o:["K","M","S"],a:"K"},
+{section:"RUMI",type:"match",q:"Padankan huruf dengan gambar!",v:"🍎",o:["A","B","D"],a:"A"},
+{section:"RUMI",type:"fill",q:"A, B, __, D. Huruf apakah yang hilang?",v:"🔤",o:["C","E","F"],a:"C"},
+{section:"RUMI",type:"choice",q:"Huruf apakah selepas E?",v:"E ➜ ?",o:["F","G","H"],a:"F"},
+{section:"RUMI",type:"drag",q:"Seret huruf pertama perkataan BOLA!",v:"⚽",o:["B","A","O"],a:"B"},
+{section:"RUMI",type:"match",q:"Padankan gambar dengan huruf!",v:"🐘",o:["G","E","K"],a:"E"},
+{section:"RUMI",type:"fill",q:"Kucing bermula dengan huruf __",v:"🐱",o:["K","M","T"],a:"K"},
+{section:"RUMI",type:"choice",q:"Pilih huruf kecil bagi R!",v:"R",o:["r","b","d"],a:"r"},
+{section:"RUMI",type:"choice",q:"Huruf terakhir dalam perkataan AYAM?",v:"🐔",o:["A","M","Y"],a:"M"},
+
+{section:"JAWI",type:"choice",q:"Apakah nama huruf ini?",v:"ا",o:["Alif","Ba","Ta"],a:"Alif"},
+{section:"JAWI",type:"drag",q:"Cari huruf Ba (ب)!",v:"ب",o:["ت","ب","ا"],a:"ب"},
+{section:"JAWI",type:"match",q:"Padankan huruf Alif!",v:"Alif",o:["ا","ب","ت"],a:"ا"},
+{section:"JAWI",type:"fill",q:"Alif, Ba, __",v:"ا ب ؟",o:["ت","ج","د"],a:"ت"},
+{section:"JAWI",type:"choice",q:"Pilih huruf Ta!",v:"Ta",o:["ا","ت","ب"],a:"ت"},
+{section:"JAWI",type:"drag",q:"Seret huruf Jim!",v:"ج",o:["ح","خ","ج"],a:"ج"},
+{section:"JAWI",type:"match",q:"Cari huruf Dal!",v:"Dal",o:["ر","د","ذ"],a:"د"},
+{section:"JAWI",type:"fill",q:"Huruf Ba ialah ...",v:"?",o:["ب","ت","ث"],a:"ب"},
+{section:"JAWI",type:"choice",q:"Apakah huruf ini?",v:"م",o:["Mim","Nun","Lam"],a:"Mim"},
+{section:"JAWI",type:"choice",q:"Pilih huruf Ya!",v:"Ya",o:["ن","ي","م"],a:"ي"},
+
+{section:"NOMBOR",type:"choice",q:"Berapakah nombor ini?",v:"1",o:["1","2","3"],a:"1"},
+{section:"NOMBOR",type:"drag",q:"Seret nombor yang betul!",v:"🍎 🍎",o:["1","2","3"],a:"2"},
+{section:"NOMBOR",type:"match",q:"Padankan nombor dengan objek!",v:"⭐⭐⭐",o:["2","3","4"],a:"3"},
+{section:"NOMBOR",type:"fill",q:"1, 2, __, 4",v:"🔢",o:["3","5","6"],a:"3"},
+{section:"NOMBOR",type:"choice",q:"Nombor selepas 5 ialah?",v:"5 ➜ ?",o:["4","6","7"],a:"6"},
+{section:"NOMBOR",type:"drag",q:"Berapa biji bola semuanya?",v:"⚽ ⚽ ⚽ ⚽",o:["3","4","5"],a:"4"},
+{section:"NOMBOR",type:"match",q:"Padankan nombor dengan gambar!",v:"🍌 🍌 🍌 🍌 🍌",o:["4","5","6"],a:"5"},
+{section:"NOMBOR",type:"fill",q:"7, 8, __, 10",v:"🔢",o:["9","6","11"],a:"9"},
+{section:"NOMBOR",type:"choice",q:"Berapakah 2 + 1?",v:"🧸 🧸 + 🧸",o:["2","3","4"],a:"3"},
+{section:"NOMBOR",type:"choice",q:"Nombor manakah paling besar?",v:"🔢",o:["6","9","4"],a:"9"}
+];
+
+let index=0,points=0,correct=0,remaining=900,interval=null;
+let locked=false,selected=null,studentName="";
+const $=id=>document.getElementById(id);
+
+function startGame(){
+ studentName=$("student").value.trim();
+ if(!studentName){alert("Sila masukkan nama murid dahulu!");return;}
+ remaining=Number($("duration").value)*60;
+ $("home").classList.add("hidden");
+ $("game").classList.remove("hidden");
+ $("player").textContent=studentName;
+ interval=setInterval(()=>{
+ remaining--;
+ $("timer").textContent=Math.floor(remaining/60)+":"+String(remaining%60).padStart(2,"0");
+ if(remaining<=0)finishGame();
+ },1000);
+ render();
+}
+
+function render(){
+ locked=false;selected=null;
+ let item=questions[index];
+ $("sectionName").textContent=item.section;
+ $("number").textContent=index+1;
+ $("score").textContent=points;
+ $("bar").style.width=(index/30*100)+"%";
+ $("question").textContent=item.q;
+ $("visual").textContent=item.v;
+ $("message").textContent="";
+ $("next").classList.add("hidden");
+ let area=$("answerArea");
+ area.innerHTML="";
+ if(item.type==="drag"){
+  let zone=document.createElement("div");
+  zone.id="dropzone";zone.textContent="⬇️ LETAK JAWAPAN DI SINI";
+  zone.ondragover=e=>e.preventDefault();
+  zone.ondrop=e=>{e.preventDefault();checkAnswer(e.dataTransfer.getData("text"));};
+  zone.onclick=()=>{if(selected)checkAnswer(selected);};
+  area.appendChild(zone);
+  item.o.forEach(option=>{
+   let b=makeOption(option);
+   b.draggable=true;
+   b.ondragstart=e=>e.dataTransfer.setData("text",option);
+   b.onclick=()=>{selected=option;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");zone.textContent="Pilihan: "+option+" — sentuh kotak untuk hantar";};
+   area.appendChild(b);
+  });
+ }else{
+  item.o.forEach(option=>{
+   let b=makeOption(option);
+   b.onclick=()=>checkAnswer(option);
+   area.appendChild(b);
+  });
+ }
+}
+
+function makeOption(value){
+ let b=document.createElement("button");
+ b.className="option";b.textContent=value;
+ return b;
+}
+
+function checkAnswer(value){
+ if(locked)return;
+ locked=true;
+ let item=questions[index];
+ let good=value===item.a;
+ let buttons=document.querySelectorAll(".option");
+ buttons.forEach(b=>{
+  b.disabled=true;
+  if(b.textContent===item.a)b.classList.add("correct");
+  else if(b.textContent===value)b.classList.add("wrong");
+ });
+ if(good){
+  correct++;points+=10;
+  $("message").textContent="🎉 TAHNIAH! JAWAPAN BETUL! ⭐";
+  fireworks();
+ }else{
+  $("message").textContent="😊 Cuba lagi pada soalan seterusnya!";
+ }
+ $("score").textContent=points;
+ $("next").classList.remove("hidden");
+ $("next").textContent=index===29?"LIHAT KEPUTUSAN 🏆":"SOALAN SETERUSNYA ➜";
+}
+
+function nextQuestion(){
+ if(index===29){finishGame();return;}
+ index++;render();
+}
+
+function finishGame(){
+ clearInterval(interval);
+ $("game").classList.add("hidden");
+ $("result").classList.remove("hidden");
+ $("resultName").textContent="Murid: "+studentName;
+ let star=correct>=27?3:correct>=20?2:correct>=10?1:0;
+ $("stars").textContent="⭐".repeat(star)||"💪";
+ $("finalScore").textContent=points+" / 300 MARKAH";
+ $("details").textContent="Betul: "+correct+" | Salah: "+(30-correct);
+ $("grade").textContent=star===3?"CEMERLANG! 🏆":star===2?"SANGAT BAGUS! 🌟":star===1?"BAGUS! TERUSKAN! 👍":"JOM CUBA LAGI! ❤️";
+ $("bar").style.width="100%";
+}
+
+function fireworks(){
+ const c=$("fireworks"),ctx=c.getContext("2d");
+ c.width=innerWidth;c.height=innerHeight;
+ let particles=[];
+ for(let i=0;i<90;i++){
+  let angle=Math.random()*Math.PI*2;
+  let speed=Math.random()*6+2;
+  particles.push({x:c.width/2,y:c.height/2,
+   vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+   life:60,color:["#ff3d7f","#ffdb4d","#32c9ff","#8d5cff"][i%4]});
+ }
+ function animate(){
+  ctx.clearRect(0,0,c.width,c.height);
+  particles.forEach(p=>{
+   p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.life--;
+   ctx.globalAlpha=Math.max(0,p.life/60);
+   ctx.fillStyle=p.color;
+   ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  particles=particles.filter(p=>p.life>0);
+  if(particles.length)requestAnimationFrame(animate);
+  else ctx.clearRect(0,0,c.width,c.height);
+ }
+ animate();
+}
+</script>
+</body>
+</html>
